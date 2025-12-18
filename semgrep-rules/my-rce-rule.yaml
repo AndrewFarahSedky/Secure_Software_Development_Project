@@ -1,0 +1,9 @@
+rules:
+  - id: my-custom-rce
+    patterns:
+      - pattern-either:
+        - pattern: "execSync(...)"
+        - pattern: "require('child_process').execSync(...)"
+    message: "DETECTED: Critical RCE Vulnerability! Executing system commands directly."
+    languages: [javascript]
+    severity: ERROR

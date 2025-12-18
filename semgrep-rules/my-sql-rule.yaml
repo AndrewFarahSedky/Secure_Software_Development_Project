@@ -1,0 +1,10 @@
+rules:
+  - id: my-custom-sql-injection
+    patterns:
+      - pattern: "db.sequelize.query($QUERY, ...)"
+      - pattern-inside: |
+          $QUERY = ... + ...
+          ...
+    message: "DETECTED: Unsafe SQL query using string concatenation. Use parameterized queries!"
+    languages: [javascript]
+    severity: ERROR
